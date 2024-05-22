@@ -7,6 +7,10 @@
     ```
     sudo strace  -f -p $(pidof quark_d)
     ```
+3. optionally, exclude the `epoll_wait` syscall because it's too noisy, or filter syscalls of interests. Note that `strace` outputs to `stderr` so you may need to redirect `stderr` to `stdout`
+    ```
+    sudo strace  -f -p $(pidof quark_d) 2>&1 | grep -v epoll_wait
+    ```
 
 ## backtrace for qkernel
 
